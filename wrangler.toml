@@ -2,3 +2,6 @@ name = "bhagraj-motion-api"
 main = "worker.js"
 compatibility_date = "2026-12-03"
 workers_dev = true
+
+[vars]
+CLOUDINARY_CLOUD_NAME = "go1xkvtk"
