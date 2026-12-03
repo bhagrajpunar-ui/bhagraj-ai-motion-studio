@@ -2,7 +2,7 @@ const VIGGLE_API = "https://apis.viggle.ai";
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
   "Access-Control-Max-Age": "86400",
 };
 
@@ -17,6 +17,30 @@ async function sha1Hex(value) {
   const bytes = new TextEncoder().encode(value);
   const digest = await crypto.subtle.digest("SHA-1", bytes);
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function verifyFirebaseUser(request, env) {
+  const authorization = request.headers.get("Authorization") || "";
+  const match = authorization.match(/^Bearer (.+)$/i);
+  if (!match) return { ok: false, status: 401, error: "Google login required." };
+  if (!env.FIREBASE_WEB_API_KEY || !env.OWNER_EMAIL) {
+    return { ok: false, status: 500, error: "Firebase owner verification is not configured." };
+  }
+  const response = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${env.FIREBASE_WEB_API_KEY}`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken: match[1] }),
+    }
+  );
+  const data = await response.json().catch(() => ({}));
+  const user = data.users?.[0];
+  if (!response.ok || !user?.email) {
+    return { ok: false, status: 401, error: "Google login session is invalid. Please sign in again." };
+  }
+  const isOwner = user.email.toLowerCase() === env.OWNER_EMAIL.toLowerCase();
+  return { ok: true, isOwner, email: user.email };
 }
 
 async function cloudinaryUpload(file, resourceType, env) {
