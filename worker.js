@@ -39,7 +39,13 @@ async function verifyFirebaseUser(request, env) {
   if (!response.ok || !user?.email) {
     return { ok: false, status: 401, error: "Google login session is invalid. Please sign in again." };
   }
+  if (user.emailVerified !== true) {
+    return { ok: false, status: 403, error: "Please verify your Google account email first." };
+  }
   const isOwner = user.email.toLowerCase() === env.OWNER_EMAIL.toLowerCase();
+  if (!isOwner) {
+    return { ok: false, status: 403, error: "Owner access only." };
+  }
   return { ok: true, isOwner, email: user.email };
 }
 
@@ -81,6 +87,8 @@ export default {
     }
 
     if (request.method === "GET" && url.pathname === "/api/status") {
+      const auth = await verifyFirebaseUser(request, env);
+      if (!auth.ok) return reply({ error: auth.error }, auth.status);
       const id = url.searchParams.get("id");
       if (!id) return reply({ success: true, message: "API is ready" });
       if (!env.VIGGLE_API_KEY) return reply({ error: "VIGGLE_API_KEY is not configured" }, 500);
@@ -93,6 +101,8 @@ export default {
 
     if (request.method === "POST" && url.pathname === "/api/render") {
       try {
+        const auth = await verifyFirebaseUser(request, env);
+        if (!auth.ok) return reply({ error: auth.error }, auth.status);
         for (const key of ["VIGGLE_API_KEY", "CLOUDINARY_CLOUD_NAME", "CLOUDINARY_API_KEY", "CLOUDINARY_API_SECRET"]) {
           if (!env[key]) return reply({ error: `Missing Worker secret/variable: ${key}` }, 500);
         }
