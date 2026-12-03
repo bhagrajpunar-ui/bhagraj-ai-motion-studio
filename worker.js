@@ -37,7 +37,8 @@ async function verifyFirebaseUser(request, env) {
   const data = await response.json().catch(() => ({}));
   const user = data.users?.[0];
   if (!response.ok || !user?.email) {
-    return { ok: false, status: 401, error: "Google login session is invalid. Please sign in again." };
+    const firebaseError = data.error?.message || "UNKNOWN_AUTH_ERROR";
+    return { ok: false, status: response.status === 400 ? 401 : response.status, error: "Firebase verification failed: " + firebaseError };
   }
   if (user.emailVerified !== true) {
     return { ok: false, status: 403, error: "Please verify your Google account email first." };
