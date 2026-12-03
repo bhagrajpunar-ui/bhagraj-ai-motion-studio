@@ -10,6 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#25204b 0,transparent 45%),var(--bg);color:#f7f8ff;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
 .wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.hero{text-align:center;padding:25px 8px 22px}.mark{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:20px;background:linear-gradient(135deg,#9b70ff,#4b8df5);font-size:25px;font-weight:900;box-shadow:0 12px 40px #7650d955}.hero h1{font-size:clamp(25px,6vw,38px);letter-spacing:.04em;margin:14px 0 5px}.hero h1 span{color:#c4a9ff}.hero p,.muted{color:var(--muted);line-height:1.55}.tag{display:inline-block;border:1px solid #55427f;background:#211a39;color:#d9c9ff;border-radius:99px;padding:6px 12px;font-size:12px}
 .card{background:linear-gradient(180deg,#172239,#111a2b);border:1px solid var(--line);border-radius:20px;padding:19px;margin:14px 0;box-shadow:0 12px 35px #0003}.card h2{font-size:18px;margin:0 0 6px}.step{color:#b99cff;font-size:12px;font-weight:800;letter-spacing:.12em}.upload{display:block;border:1.5px dashed #65789c;border-radius:15px;padding:22px 14px;text-align:center;background:#0d1627;margin-top:14px;cursor:pointer}.upload strong{display:block;margin-bottom:5px}.upload input{display:block;width:100%;margin-top:12px;color:var(--muted)}.preview{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:12px;margin-top:14px;background:#070b13}.hidden{display:none!important}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{font-size:12px;padding:7px 10px;border-radius:99px;background:#202b43;color:#d4def1;border:1px solid #34435e}.notice{border-left:3px solid #e6b75c;background:#2b2418;color:#f4dfb5;padding:12px 13px;border-radius:9px;font-size:13px;line-height:1.5;margin-top:14px}.btn{display:block;width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(100deg,#8757ed,#5d79ed);color:white;font-size:16px;font-weight:750;margin-top:14px}.btn:disabled{opacity:.45}.status{font-size:13px;color:var(--cyan);text-align:center;min-height:20px;line-height:1.5}.foot{text-align:center;color:#8491a9;font-size:12px;padding:25px 8px}.small{font-size:12px;color:var(--muted)}.result{width:100%;border-radius:13px;margin-top:14px;background:#070b13}.progress{height:9px;border-radius:99px;background:#26344c;overflow:hidden;margin:12px 0}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8757ed,#65d7e8);transition:width .3s}.download{display:block;text-align:center;text-decoration:none;color:white;background:#1d765f;padding:13px;border-radius:12px;margin-top:12px;font-weight:700}
+.authbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:14px auto}.authbtn{border:1px solid #55427f;border-radius:12px;padding:11px 15px;background:#211a39;color:#f7f8ff;font-weight:700}.authstate{font-size:13px;color:var(--muted);text-align:center}
 </style>
 </head>
 <body><main class="wrap">
@@ -18,6 +19,8 @@
 <h1><span>BHAGRAJ</span> AI MOTION STUDIO</h1>
 <p>आपकी फोटो • आपका रेफरेंस वीडियो • AI कैरेक्टर मोशन</p>
 <span class="tag">VIGGLE API · BETA</span>
+<div class="authbar"><button class="authbtn" id="loginBtn">🔐 Google से Login करें</button><button class="authbtn hidden" id="logoutBtn">Logout</button></div>
+<p class="authstate" id="authState">वीडियो बनाने के लिए Google Login जरूरी है।</p>
 </header>
 <section class="card">
 <div class="step">01 / CHARACTER</div><h2>अपनी कैरेक्टर फोटो चुनें</h2>
@@ -43,7 +46,30 @@
 </section>
 <footer class="foot">BHAGRAJ AI MOTION STUDIO<br>Made by BHAGRAJ</footer>
 </main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
+const firebaseConfig = {
+ apiKey:"AIzaSyB-VYbZH-T5iDuXOUQhxRirKUyNvKuMaWU",
+ authDomain:"bhagraj-ai-motion-studio.firebaseapp.com",
+ projectId:"bhagraj-ai-motion-studio",
+ storageBucket:"bhagraj-ai-motion-studio.firebasestorage.app",
+ messagingSenderId:"339649675647",
+ appId:"1:339649675647:web:5790c3d039d59facdb9a4a"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const OWNER_EMAIL="bhagrajpunar@gmail.com";
+const loginBtn=document.querySelector("#loginBtn"),logoutBtn=document.querySelector("#logoutBtn"),authState=document.querySelector("#authState");
+let currentUser=null,isOwner=false;
+loginBtn.addEventListener("click",async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(e){authState.textContent="Login समस्या: "+e.message;}});
+logoutBtn.addEventListener("click",()=>auth.signOut());
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;isOwner=!!user&&(user.email||"").toLowerCase()===OWNER_EMAIL;
+ if(!user){loginBtn.classList.remove("hidden");logoutBtn.classList.add("hidden");authState.textContent="वीडियो बनाने के लिए Google Login जरूरी है।";}
+ else{loginBtn.classList.add("hidden");logoutBtn.classList.remove("hidden");authState.textContent=isOwner?"✅ Owner Login: "+user.email+" · FREE":"🔒 Premium आवश्यक: "+user.email;}
+ update();
+});
 const API="https://bhagraj-motion-api.bhagrajpunar.workers.dev";
 const photo=document.querySelector('#photo'), video=document.querySelector('#video');
 const pp=document.querySelector('#photoPreview'), vp=document.querySelector('#videoPreview');
@@ -53,7 +79,7 @@ const resultVideo=document.querySelector('#resultVideo'), download=document.quer
 let photoUrl='',videoUrl='',busy=false;
 photo.addEventListener('change',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);const f=photo.files&&photo.files[0];if(!f){pp.classList.add('hidden');update();return;}photoUrl=URL.createObjectURL(f);pp.src=photoUrl;pp.classList.remove('hidden');update();});
 video.addEventListener('change',()=>{if(videoUrl)URL.revokeObjectURL(videoUrl);const f=video.files&&video.files[0];if(!f){vp.classList.add('hidden');update();return;}videoUrl=URL.createObjectURL(f);vp.src=videoUrl;vp.classList.remove('hidden');update();});
-function update(){const ready=!!(photo.files&&photo.files.length&&video.files&&video.files.length);button.disabled=!ready||busy;button.textContent=busy?'प्रोसेसिंग चल रही है…':ready?'🚀 Generate Motion Video':'पहले फोटो और वीडियो चुनें';}
+function update(){const ready=!!(photo.files&&photo.files.length&&video.files&&video.files.length);button.disabled=!ready||busy||!currentUser||!isOwner;button.textContent=busy?'प्रोसेसिंग चल रही है…':!currentUser?'पहले Google Login करें':!isOwner?'Premium आवश्यक है':ready?'🚀 Generate Motion Video':'पहले फोटो और वीडियो चुनें';}
 function showError(message){statusEl.textContent='समस्या: '+message;statusEl.style.color='#ffb0a8';}
 async function readJson(response){const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error?.message||data.message||data.error||('HTTP '+response.status));return data;}
 button.addEventListener('click',async()=>{
@@ -61,7 +87,7 @@ button.addEventListener('click',async()=>{
  busy=true;update();resultVideo.classList.add('hidden');download.classList.add('hidden');progress.classList.remove('hidden');progressBar.style.width='3%';statusEl.style.color='var(--cyan)';statusEl.textContent='फाइलें सुरक्षित API कनेक्शन से भेजी जा रही हैं…';
  try{
   const form=new FormData();form.append('image',photo.files[0]);form.append('motion',video.files[0]);
-  const created=await readJson(await fetch(API+'/api/render',{method:'POST',body:form}));
+  const created=await readJson(await fetch(API+'/api/render',{method:'POST',headers:{Authorization:'Bearer '+await currentUser.getIdToken()},body:form}));
   const id=created.id||created.render?.id;
   if(!id)throw new Error('Viggle ने Render ID नहीं लौटाई: '+JSON.stringify(created));
   statusEl.textContent='Render शुरू हुआ। ID: '+id;
@@ -69,7 +95,7 @@ button.addEventListener('click',async()=>{
   for(let i=0;i<100;i++){
    if(['ready','failed','cancelled'].includes(render.status))break;
    await new Promise(resolve=>setTimeout(resolve,4000));
-   render=await readJson(await fetch(API+'/api/status?id='+encodeURIComponent(id)));
+   render=await readJson(await fetch(API+'/api/status?id='+encodeURIComponent(id),{headers:{Authorization:'Bearer '+await currentUser.getIdToken()}}));
    const pct=Number(render.progress)||Math.min(95,5+i);
    progressBar.style.width=Math.max(3,Math.min(100,pct))+'%';
    statusEl.textContent='AI वीडियो बन रहा है… '+Math.round(pct)+'%'+(render.stage?' · '+render.stage:'');
