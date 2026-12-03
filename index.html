@@ -21,6 +21,18 @@
 <span class="tag">VIGGLE API · BETA</span>
 <div class="authbar"><button class="authbtn" id="loginBtn">🔐 Google से Login करें</button><button class="authbtn hidden" id="logoutBtn">Logout</button></div>
 <p class="authstate" id="authState">वीडियो बनाने के लिए Google Login जरूरी है।</p>
+<section class="card" id="creditPanel" style="max-width:520px;margin:16px auto 0">
+<div class="step">CREDIT TRACKER · THIS DEVICE</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+<div style="background:#0d1627;border:1px solid var(--line);border-radius:12px;padding:12px">
+<div class="small">सफल वीडियो</div><div id="renderCount" style="font-size:27px;font-weight:800">0</div>
+</div>
+<div style="background:#0d1627;border:1px solid var(--line);border-radius:12px;padding:12px">
+<div class="small">अनुमानित इस्तेमाल क्रेडिट</div><div id="usedCredits" style="font-size:27px;font-weight:800">0</div>
+</div>
+</div>
+<p class="small" style="margin:10px 0 0">यह इसी ब्राउज़र में सेव होने वाला अनुमान है, Viggle का लाइव बैलेंस नहीं। वास्तविक शुल्क Viggle Portal में जाँचें।</p>
+</section>
 </header>
 <section class="card">
 <div class="step">01 / CHARACTER</div><h2>अपनी कैरेक्टर फोटो चुनें</h2>
@@ -77,6 +89,12 @@ const statusEl=document.querySelector('#status'), button=document.querySelector(
 const progress=document.querySelector('#progress'), progressBar=document.querySelector('#progressBar');
 const resultVideo=document.querySelector('#resultVideo'), download=document.querySelector('#download');
 let photoUrl='',videoUrl='',busy=false;
+const renderCountEl=document.querySelector('#renderCount');
+const usedCreditsEl=document.querySelector('#usedCredits');
+function readCreditStats(){try{return JSON.parse(localStorage.getItem('bhagraj_viggle_credit_stats')||'{"renders":0,"credits":0}')}catch{return {renders:0,credits:0}}}
+function paintCreditStats(){const s=readCreditStats();renderCountEl.textContent=s.renders;usedCreditsEl.textContent=s.credits;}
+function saveSuccessfulRender(estimatedCredits){const s=readCreditStats();s.renders+=1;s.credits+=estimatedCredits;localStorage.setItem('bhagraj_viggle_credit_stats',JSON.stringify(s));paintCreditStats();}
+paintCreditStats();
 photo.addEventListener('change',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);const f=photo.files&&photo.files[0];if(!f){pp.classList.add('hidden');update();return;}photoUrl=URL.createObjectURL(f);pp.src=photoUrl;pp.classList.remove('hidden');update();});
 video.addEventListener('change',()=>{if(videoUrl)URL.revokeObjectURL(videoUrl);const f=video.files&&video.files[0];if(!f){vp.classList.add('hidden');update();return;}videoUrl=URL.createObjectURL(f);vp.src=videoUrl;vp.classList.remove('hidden');update();});
 function update(){const ready=!!(photo.files&&photo.files.length&&video.files&&video.files.length);button.disabled=!ready||busy||!currentUser||!isOwner;button.textContent=busy?'प्रोसेसिंग चल रही है…':!currentUser?'पहले Google Login करें':!isOwner?'Premium आवश्यक है':ready?'🚀 Generate Motion Video':'पहले फोटो और वीडियो चुनें';}
@@ -105,7 +123,11 @@ button.addEventListener('click',async()=>{
    throw new Error(detail);
   }
   if(!render.video_url)throw new Error('Render ready है, लेकिन video_url नहीं मिला।');
-  progressBar.style.width='100%';resultVideo.src=render.video_url;resultVideo.classList.remove('hidden');download.href=render.video_url;download.classList.remove('hidden');statusEl.textContent='🎉 आपका Motion Transfer वीडियो तैयार है!';
+  progressBar.style.width='100%';resultVideo.src=render.video_url;resultVideo.classList.remove('hidden');download.href=render.video_url;download.classList.remove('hidden');
+  let estimatedCredits=0;
+  try{const duration=Number(render.duration||render.output_duration||render.video_duration);if(Number.isFinite(duration)&&duration>0)estimatedCredits=Math.ceil(duration);else{const metadataDuration=vp.duration;if(Number.isFinite(metadataDuration)&&metadataDuration>0)estimatedCredits=Math.ceil(metadataDuration);}}catch{}
+  if(estimatedCredits>0)saveSuccessfulRender(estimatedCredits);
+  statusEl.textContent='🎉 आपका Motion Transfer वीडियो तैयार है!'+(estimatedCredits>0?' अनुमानित खर्च: '+estimatedCredits+' क्रेडिट':' क्रेडिट लागत उपलब्ध नहीं हुई; Portal में जाँचें।');
  }catch(error){showError(error.message||'अज्ञात त्रुटि');}
  finally{busy=false;update();}
 });
