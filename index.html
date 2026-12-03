@@ -22,16 +22,14 @@
 <div class="authbar"><button class="authbtn" id="loginBtn">🔐 Google से Login करें</button><button class="authbtn hidden" id="logoutBtn">Logout</button></div>
 <p class="authstate" id="authState">वीडियो बनाने के लिए Google Login जरूरी है।</p>
 <section class="card" id="creditPanel" style="max-width:520px;margin:16px auto 0">
-<div class="step">CREDIT TRACKER · THIS DEVICE</div>
+<div class="step">VIGGLE API · CREDIT SNAPSHOT</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
-<div style="background:#0d1627;border:1px solid var(--line);border-radius:12px;padding:12px">
-<div class="small">सफल वीडियो</div><div id="renderCount" style="font-size:27px;font-weight:800">0</div>
+<div style="background:#0d1627;border:1px solid var(--line);border-radius:12px;padding:12px"><div class="small">बचे हुए क्रेडिट</div><div id="availableCredits" style="font-size:27px;font-weight:800;color:#65d7a5">70.13</div></div>
+<div style="background:#0d1627;border:1px solid var(--line);border-radius:12px;padding:12px"><div class="small">इस्तेमाल हुए क्रेडिट</div><div id="usedCredits" style="font-size:27px;font-weight:800">29.87</div></div>
+<div style="background:#0d1627;border:1px solid var(--line);border-radius:12px;padding:12px"><div class="small">कुल Jobs</div><div id="renderCount" style="font-size:27px;font-weight:800">3</div></div>
+<div style="background:#0d1627;border:1px solid var(--line);border-radius:12px;padding:12px"><div class="small">Success Rate</div><div style="font-size:27px;font-weight:800">100%</div></div>
 </div>
-<div style="background:#0d1627;border:1px solid var(--line);border-radius:12px;padding:12px">
-<div class="small">अनुमानित इस्तेमाल क्रेडिट</div><div id="usedCredits" style="font-size:27px;font-weight:800">0</div>
-</div>
-</div>
-<p class="small" style="margin:10px 0 0">यह इसी ब्राउज़र में सेव होने वाला अनुमान है, Viggle का लाइव बैलेंस नहीं। वास्तविक शुल्क Viggle Portal में जाँचें।</p>
+<p class="small" style="margin:10px 0 0">Portal से लिया गया आखिरी snapshot। ये आँकड़े अपने आप अपडेट नहीं होते; नया बैलेंस देखने के लिए Viggle Portal में फिर जाँचें।</p>
 </section>
 </header>
 <section class="card">
