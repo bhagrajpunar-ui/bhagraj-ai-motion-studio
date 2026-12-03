@@ -5,3 +5,4 @@ workers_dev = true
 
 [vars]
 CLOUDINARY_CLOUD_NAME = "go1xkvtk"
+OWNER_EMAIL = "bhagrajpunar@gmail.com"
