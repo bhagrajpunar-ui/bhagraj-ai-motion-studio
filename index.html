@@ -60,7 +60,7 @@ button.addEventListener('click',async()=>{
  if(busy||!photo.files?.[0]||!video.files?.[0])return;
  busy=true;update();resultVideo.classList.add('hidden');download.classList.add('hidden');progress.classList.remove('hidden');progressBar.style.width='3%';statusEl.style.color='var(--cyan)';statusEl.textContent='फाइलें सुरक्षित API कनेक्शन से भेजी जा रही हैं…';
  try{
-  const form=new FormData();form.append('image',photo.files[0]);form.append('motion_video',video.files[0]);
+  const form=new FormData();form.append('image',photo.files[0]);form.append('motion',video.files[0]);
   const created=await readJson(await fetch(API+'/api/render',{method:'POST',body:form}));
   const id=created.id||created.render?.id;
   if(!id)throw new Error('Viggle ने Render ID नहीं लौटाई: '+JSON.stringify(created));
