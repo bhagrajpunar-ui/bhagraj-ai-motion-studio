@@ -9,7 +9,7 @@
 :root{color-scheme:dark;--bg:#090d18;--panel:#121b2d;--line:#293750;--muted:#aab6ca;--accent:#9b70ff;--cyan:#65d7e8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#25204b 0,transparent 45%),var(--bg);color:#f7f8ff;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
 .wrap{max-width:760px;margin:auto;padding:22px 16px 48px}.hero{text-align:center;padding:25px 8px 22px}.mark{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:20px;background:linear-gradient(135deg,#9b70ff,#4b8df5);font-size:25px;font-weight:900;box-shadow:0 12px 40px #7650d955}.hero h1{font-size:clamp(25px,6vw,38px);letter-spacing:.04em;margin:14px 0 5px}.hero h1 span{color:#c4a9ff}.hero p,.muted{color:var(--muted);line-height:1.55}.tag{display:inline-block;border:1px solid #55427f;background:#211a39;color:#d9c9ff;border-radius:99px;padding:6px 12px;font-size:12px}
-.card{background:linear-gradient(180deg,#172239,#111a2b);border:1px solid var(--line);border-radius:20px;padding:19px;margin:14px 0;box-shadow:0 12px 35px #0003}.card h2{font-size:18px;margin:0 0 6px}.step{color:#b99cff;font-size:12px;font-weight:800;letter-spacing:.12em}.upload{display:block;border:1.5px dashed #65789c;border-radius:15px;padding:22px 14px;text-align:center;background:#0d1627;margin-top:14px;cursor:pointer}.upload strong{display:block;margin-bottom:5px}.upload input{display:block;width:100%;margin-top:12px;color:var(--muted)}.preview{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:12px;margin-top:14px;background:#070b13}.hidden{display:none!important}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{font-size:12px;padding:7px 10px;border-radius:99px;background:#202b43;color:#d4def1;border:1px solid #34435e}.notice{border-left:3px solid #e6b75c;background:#2b2418;color:#f4dfb5;padding:12px 13px;border-radius:9px;font-size:13px;line-height:1.5;margin-top:14px}.btn{display:block;width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(100deg,#8757ed,#5d79ed);color:white;font-size:16px;font-weight:750;margin-top:14px}.btn:disabled{opacity:.45}.status{font-size:13px;color:var(--cyan);text-align:center;min-height:20px}.foot{text-align:center;color:#8491a9;font-size:12px;padding:25px 8px}.small{font-size:12px;color:var(--muted)}
+.card{background:linear-gradient(180deg,#172239,#111a2b);border:1px solid var(--line);border-radius:20px;padding:19px;margin:14px 0;box-shadow:0 12px 35px #0003}.card h2{font-size:18px;margin:0 0 6px}.step{color:#b99cff;font-size:12px;font-weight:800;letter-spacing:.12em}.upload{display:block;border:1.5px dashed #65789c;border-radius:15px;padding:22px 14px;text-align:center;background:#0d1627;margin-top:14px;cursor:pointer}.upload strong{display:block;margin-bottom:5px}.upload input{display:block;width:100%;margin-top:12px;color:var(--muted)}.preview{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:12px;margin-top:14px;background:#070b13}.hidden{display:none!important}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{font-size:12px;padding:7px 10px;border-radius:99px;background:#202b43;color:#d4def1;border:1px solid #34435e}.notice{border-left:3px solid #e6b75c;background:#2b2418;color:#f4dfb5;padding:12px 13px;border-radius:9px;font-size:13px;line-height:1.5;margin-top:14px}.btn{display:block;width:100%;border:0;border-radius:13px;padding:15px;background:linear-gradient(100deg,#8757ed,#5d79ed);color:white;font-size:16px;font-weight:750;margin-top:14px}.btn:disabled{opacity:.45}.status{font-size:13px;color:var(--cyan);text-align:center;min-height:20px;line-height:1.5}.foot{text-align:center;color:#8491a9;font-size:12px;padding:25px 8px}.small{font-size:12px;color:var(--muted)}.result{width:100%;border-radius:13px;margin-top:14px;background:#070b13}.progress{height:9px;border-radius:99px;background:#26344c;overflow:hidden;margin:12px 0}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8757ed,#65d7e8);transition:width .3s}.download{display:block;text-align:center;text-decoration:none;color:white;background:#1d765f;padding:13px;border-radius:12px;margin-top:12px;font-weight:700}
 </style>
 </head>
 <body><main class="wrap">
@@ -17,37 +17,71 @@
 <div class="mark">B</div>
 <h1><span>BHAGRAJ</span> AI MOTION STUDIO</h1>
 <p>आपकी फोटो • आपका रेफरेंस वीडियो • AI कैरेक्टर मोशन</p>
-<span class="tag">EARLY BUILD · MOBILE FRIENDLY</span>
+<span class="tag">VIGGLE API · BETA</span>
 </header>
 <section class="card">
 <div class="step">01 / CHARACTER</div><h2>अपनी कैरेक्टर फोटो चुनें</h2>
-<p class="muted">बेहतर परिणाम के लिए साफ, अच्छी रोशनी वाली और संभव हो तो पूरे शरीर की फोटो चुनें।</p>
+<p class="muted">साफ, अच्छी रोशनी वाली फोटो चुनें। चेहरा और शरीर जितना स्पष्ट होगा, उतना बेहतर।</p>
 <label class="upload"><strong>📷 फोटो अपलोड करें</strong><span class="small">JPG, PNG या WEBP</span><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <img id="photoPreview" class="preview hidden" alt="चुनी गई फोटो का प्रीव्यू">
 </section>
 <section class="card">
 <div class="step">02 / MOTION SOURCE</div><h2>मूवमेंट रेफरेंस वीडियो चुनें</h2>
-<p class="muted">ऐसा वीडियो चुनें जिसमें व्यक्ति और उसकी बॉडी मूवमेंट साफ दिखाई दे।</p>
+<p class="muted">ऐसा वीडियो चुनें जिसमें व्यक्ति का पूरा शरीर और मूवमेंट साफ दिखाई दे।</p>
 <label class="upload"><strong>🎬 वीडियो अपलोड करें</strong><span class="small">MP4, MOV या WEBM</span><input id="video" type="file" accept="video/mp4,video/quicktime,video/webm"></label>
 <video id="videoPreview" class="preview hidden" controls playsinline></video>
 </section>
 <section class="card">
-<div class="step">03 / TRANSFER GOAL</div><h2>ट्रांसफर लक्ष्य</h2>
-<div class="chips"><span class="chip">Face identity preservation</span><span class="chip">Full-body motion</span><span class="chip">Hand gestures</span><span class="chip">Head & expression motion</span></div>
-<div class="notice">ये इस शुरुआती वेबसाइट के लक्ष्य/इंटरफेस विकल्प हैं। वास्तविक AI प्रोसेसिंग अभी कनेक्ट नहीं है; Generate बटन वीडियो बनाने का झूठा दावा नहीं करेगा।</div>
-<button class="btn" id="generate" disabled>AI इंजन अभी कनेक्ट नहीं है</button>
+<div class="step">03 / TRANSFER</div><h2>AI Motion Transfer</h2>
+<div class="chips"><span class="chip">Character image</span><span class="chip">Motion video</span><span class="chip">Viggle rendering</span><span class="chip">MP4 result</span></div>
+<div class="notice">आपकी चुनी हुई फोटो और वीडियो Viggle API पर प्रोसेसिंग के लिए भेजी जाएंगी। API क्रेडिट खर्च हो सकते हैं। केवल अपनी या अनुमति प्राप्त सामग्री अपलोड करें।</div>
+<button class="btn" id="generate" disabled>पहले फोटो और वीडियो चुनें</button>
+<div class="progress hidden" id="progress"><span id="progressBar"></span></div>
 <p id="status" class="status" aria-live="polite">पहले फोटो और रेफरेंस वीडियो चुनें।</p>
+<video id="resultVideo" class="result hidden" controls playsinline></video>
+<a id="download" class="download hidden" target="_blank" rel="noopener">⬇ MP4 वीडियो खोलें / डाउनलोड करें</a>
 </section>
-<footer class="foot">BHAGRAJ AI MOTION STUDIO<br>Made with care by BHAGRAJ</footer>
+<footer class="foot">BHAGRAJ AI MOTION STUDIO<br>Made by BHAGRAJ</footer>
 </main>
 <script>
+const API="https://bhagraj-motion-api.bhagrajpunar.workers.dev";
 const photo=document.querySelector('#photo'), video=document.querySelector('#video');
 const pp=document.querySelector('#photoPreview'), vp=document.querySelector('#videoPreview');
-const status=document.querySelector('#status'), button=document.querySelector('#generate');
-let photoUrl='',videoUrl='';
-photo.addEventListener('change',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);const f=photo.files&&photo.files[0];if(!f){pp.classList.add('hidden');return;}photoUrl=URL.createObjectURL(f);pp.src=photoUrl;pp.classList.remove('hidden');update();});
-video.addEventListener('change',()=>{if(videoUrl)URL.revokeObjectURL(videoUrl);const f=video.files&&video.files[0];if(!f){vp.classList.add('hidden');return;}videoUrl=URL.createObjectURL(f);vp.src=videoUrl;vp.classList.remove('hidden');update();});
-function update(){const ready=!!(photo.files&&photo.files.length&&video.files&&video.files.length);button.disabled=!ready;button.textContent=ready?'फाइलें चुनी गईं — AI इंजन कनेक्ट करना बाकी':'AI इंजन अभी कनेक्ट नहीं है';status.textContent=ready?'दोनों फाइलों का लोकल प्रीव्यू तैयार है। अभी सर्वर पर अपलोड नहीं हुआ।':'पहले फोटो और रेफरेंस वीडियो चुनें।';}
-button.addEventListener('click',()=>{status.textContent='AI बैकएंड अभी सेटअप नहीं हुआ है। आपकी फाइलें इस पेज से कहीं अपलोड नहीं की गई हैं।';});
+const statusEl=document.querySelector('#status'), button=document.querySelector('#generate');
+const progress=document.querySelector('#progress'), progressBar=document.querySelector('#progressBar');
+const resultVideo=document.querySelector('#resultVideo'), download=document.querySelector('#download');
+let photoUrl='',videoUrl='',busy=false;
+photo.addEventListener('change',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);const f=photo.files&&photo.files[0];if(!f){pp.classList.add('hidden');update();return;}photoUrl=URL.createObjectURL(f);pp.src=photoUrl;pp.classList.remove('hidden');update();});
+video.addEventListener('change',()=>{if(videoUrl)URL.revokeObjectURL(videoUrl);const f=video.files&&video.files[0];if(!f){vp.classList.add('hidden');update();return;}videoUrl=URL.createObjectURL(f);vp.src=videoUrl;vp.classList.remove('hidden');update();});
+function update(){const ready=!!(photo.files&&photo.files.length&&video.files&&video.files.length);button.disabled=!ready||busy;button.textContent=busy?'प्रोसेसिंग चल रही है…':ready?'🚀 Generate Motion Video':'पहले फोटो और वीडियो चुनें';}
+function showError(message){statusEl.textContent='समस्या: '+message;statusEl.style.color='#ffb0a8';}
+async function readJson(response){const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error?.message||data.message||data.error||('HTTP '+response.status));return data;}
+button.addEventListener('click',async()=>{
+ if(busy||!photo.files?.[0]||!video.files?.[0])return;
+ busy=true;update();resultVideo.classList.add('hidden');download.classList.add('hidden');progress.classList.remove('hidden');progressBar.style.width='3%';statusEl.style.color='var(--cyan)';statusEl.textContent='फाइलें सुरक्षित API कनेक्शन से भेजी जा रही हैं…';
+ try{
+  const form=new FormData();form.append('image',photo.files[0]);form.append('motion_video',video.files[0]);
+  const created=await readJson(await fetch(API+'/api/render',{method:'POST',body:form}));
+  const id=created.id||created.render?.id;
+  if(!id)throw new Error('Viggle ने Render ID नहीं लौटाई: '+JSON.stringify(created));
+  statusEl.textContent='Render शुरू हुआ। ID: '+id;
+  let render=created;
+  for(let i=0;i<100;i++){
+   if(['ready','failed','cancelled'].includes(render.status))break;
+   await new Promise(resolve=>setTimeout(resolve,4000));
+   render=await readJson(await fetch(API+'/api/status?id='+encodeURIComponent(id)));
+   const pct=Number(render.progress)||Math.min(95,5+i);
+   progressBar.style.width=Math.max(3,Math.min(100,pct))+'%';
+   statusEl.textContent='AI वीडियो बन रहा है… '+Math.round(pct)+'%'+(render.stage?' · '+render.stage:'');
+  }
+  if(render.status!=='ready'){
+   const detail=render.error?.message||render.error?.code||render.status||'समय सीमा पूरी हुई';
+   throw new Error(detail);
+  }
+  if(!render.video_url)throw new Error('Render ready है, लेकिन video_url नहीं मिला।');
+  progressBar.style.width='100%';resultVideo.src=render.video_url;resultVideo.classList.remove('hidden');download.href=render.video_url;download.classList.remove('hidden');statusEl.textContent='🎉 आपका Motion Transfer वीडियो तैयार है!';
+ }catch(error){showError(error.message||'अज्ञात त्रुटि');}
+ finally{busy=false;update();}
+});
 window.addEventListener('beforeunload',()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);if(videoUrl)URL.revokeObjectURL(videoUrl);});
 </script></body></html>
